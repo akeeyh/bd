@@ -1,0 +1,12 @@
+hours <- c(2,3,4,6,7)
+scores <- c(30,53,62,42,22)
+data <- data.frame(hours,scores)
+model <- lm(scores~hours,data=data)
+summary(model)
+new_data <- data.frame(houres=8)
+predict(model,new_data)
+png("regression_plot")
+plot(hours,scores,pch=19)
+abline(model,col="blue",lwd=2)
+dev.off()
+

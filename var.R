@@ -1,0 +1,16 @@
+x<-c(10,20,30,40,50)
+y<-c(15,25,35,45,60)
+var_x = var(x)
+var_y = var(y)
+cov_xy=cov(x,y)
+cor_xy=cor(x,y)
+print(var_x)
+print(var_y)
+print(cov_xy)
+print(cor_xy)
+png("regresssion_plot.png",width=800,height=600)
+plot(x,y,main="regression plot of y on x",
+	xlab="xvals",ylab="yvals",pch=19,
+	col="blue")
+abline(lm(y~x),col="red",lwd=2)
+dev.off()
